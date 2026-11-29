@@ -175,3 +175,7 @@
   $('h-cop').addEventListener('input',function(e){cop=+e.target.value;run()});
   run();
 })();
+
+// herontwerp: open een ingeklapte maand als je naar een dag springt
+(function(){function open(){var h=location.hash;if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var d=t.closest&&t.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}t.scrollIntoView()}
+window.addEventListener('hashchange',open);if(document.readyState!=='loading')open();else document.addEventListener('DOMContentLoaded',open)})();
