@@ -1,0 +1,66 @@
+/* ===== Ronde 2 (december 2026): eigen lettertypes, hero-tekening, beweging ===== */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jetbrainsmono.woff2) format("woff2")}
+
+/* hero met tekening */
+@media (min-width:861px){.hero:has(.scene){grid-template-columns:1fr 1.08fr;align-items:center;gap:44px}}
+.scene{margin:0;position:relative;perspective:1200px;animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.sc{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(20,35,58,.45);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scene-cap{display:block;margin-top:10px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.sc .sc-tag rect{fill:rgba(255,255,255,.92);stroke:rgba(20,35,58,.08)}
+.sc .sc-tag text{font:600 12px var(--f-mono);fill:#14233A;font-variant-numeric:tabular-nums}
+.sc .sc-tag{animation:tagIn .6s cubic-bezier(.2,.7,.2,1) both}
+.sc .sc-tag:nth-of-type(2){animation-delay:.1s}.sc .sc-tag:nth-of-type(3){animation-delay:.2s}.sc .sc-tag:nth-of-type(4){animation-delay:.3s}.sc .sc-tag:nth-of-type(5){animation-delay:.4s}
+@keyframes tagIn{from{opacity:0}to{opacity:1}}
+.sc .pv{fill:url(#sc-pv);stroke:#5d7bb0;stroke-width:.7}
+.sc .pvl path{stroke:rgba(255,255,255,.13);stroke-width:.5;fill:none}
+.sc.sun-up .pv{animation:glint 7s calc(var(--i) * .35s) ease-in-out infinite}
+@keyframes glint{0%,70%,100%{stroke:#5d7bb0}80%{stroke:#ffe2a0}}
+.sc .sc-shine{fill:none}
+.sc .sc-win rect{fill:#a8c3d6;stroke:#f2efe9;stroke-width:3;transition:fill 1s}
+.sc .sc-frame{stroke:#f2efe9;stroke-width:2.2;fill:none}
+.sc.night .sc-win rect{fill:#ffd27a}
+.sc .sc-bat rect{fill:#eef0f4;stroke:#c4cad4}
+.sc .sc-fan path{fill:#6b7487}
+.sc.wp-on .sc-fan{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sc .sc-flow circle{filter:drop-shadow(0 0 3px currentColor)}
+.sc .f-pv{color:#ffc94d;fill:#ffc94d}.sc .f-bat{color:#3df29b;fill:#3df29b}.sc .f-net{color:#b9c4d2;fill:#b9c4d2}.sc .f-wp{color:#ff8a5c;fill:#ff8a5c}
+.sc:not(.sun-up) .f-pv,.sc:not(.wp-on) .f-wp,.sc.no-bat .f-bat{display:none}
+.sc .sc-cl{fill:#fff;opacity:.85}
+.sc .c1{animation:drift 70s linear infinite}.sc .c2{animation:drift 95s -30s linear infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(640px)}}
+.sc.night .sc-cl{opacity:.18}
+.sc .sc-far{fill:#14233A;opacity:.13}
+.sc .sc-ground{fill:#c7d5c9;transition:fill 1s}
+.sc .sc-street{stroke:#aab8ad;stroke-width:22}
+.sc.night .sc-ground{fill:#22303b}.sc.night .sc-street{stroke:#1b2630}.sc.night .sc-far{fill:#000;opacity:.25}
+.sc .sc-pole{stroke:#5a6878;stroke-width:4;fill:none;stroke-linecap:round}
+.sc .sc-cable{stroke:#5a6878;stroke-width:1.4;fill:none}
+.sc #sc-stars{fill:#fff;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){.sc *,.scene{animation:none!important}.sc{transition:none}}
+
+/* 'Nieuw op de site' als strook onder de hero */
+.fresh-strip{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-bottom:8px}
+.fresh-strip>.eyebrow{grid-column:1/-1}
+.fresh-strip .fresh-day{align-self:stretch}
+@media (max-width:860px){.fresh-strip{grid-template-columns:1fr}}
+
+/* licht dat de muis volgt op kaarten */
+.door,.entry,.fresh-item,.who-card,.sup-card{position:relative;isolation:isolate}
+.door::after,.entry::after,.fresh-item::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sun) 16%,transparent),transparent 60%)}
+.door:hover::after,.entry:hover::after,.fresh-item:hover::after{opacity:1}
+.door.d-dark::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(240,174,74,.22),transparent 60%)}
+
+/* balk krijgt schaduw zodra je scrolt */
+.bar{transition:box-shadow .3s}
+.bar.scrolled{box-shadow:0 10px 30px -18px rgba(20,35,58,.35)}
+
+/* aftelklok na 1 januari 2027 */
+.meter.na .cell:not(:first-child){display:none}
+.meter.na{display:inline-grid;grid-template-columns:auto}
+@media (max-width:600px){.sc .sc-tag text{font-size:17px}}
+.fresh-strip{margin-bottom:40px}
